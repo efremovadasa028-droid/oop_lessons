@@ -1,12 +1,9 @@
-import random
-import string
-
 from account import BankAccount
 from credit_account import CreditAccount
 from saving_account import SavingAccount
 
-
 class Client:
+
     def __init__(self, name):
         self.name = name
         self._accounts = []

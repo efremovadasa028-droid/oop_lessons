@@ -1,7 +1,7 @@
-from exeptions import InvalidAmountError, TooBigAmountError, BankError
-
+from exceptions import InvalidAmountError, TooBigAmountError, BankError
 
 class BankAccount:
+
     def __init__(self, number, owner, balance = 0.0):
         self.__number = number
         self._balance = balance
@@ -19,24 +19,27 @@ class BankAccount:
     def balance(self, new_balance):
         if new_balance < 0:
             raise InvalidAmountError(new_balance)
-        self._balance = new_balance
+        else:
+            self._balance = new_balance
 
     def deposit(self, amount):
         if amount < 0:
             raise InvalidAmountError(amount)
-        self.balance += amount
+        else:
+            self.balance += amount
 
     def withdraw(self, amount):
         if amount < 0:
             raise InvalidAmountError(amount)
-        if amount > self.balance:
-            raise TooBigAmountError(amount, self.balance)
+        if self.balance < amount:
+            raise TooBigAmountError(self.balance, amount)
         self.balance -= amount
 
     def __str__(self):
-        return f"Счет {self.__number} ({self.owner}: {self.balance})"
+        return f"Счет {self.__number} ({self.owner}:{self.balance})"
 
     def __eq__(self, other):
         if not isinstance(other, BankAccount):
             return NotImplemented
         return self.__number == other.__number and self.balance == other.balance and self.owner == other.owner
+       
